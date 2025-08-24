@@ -119,7 +119,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
     Block pacman;
 
     Timer gameLoop;
-    char[] directions = { 'U', 'D', 'L', 'R' }; // up down left right
+    char[] directions = { 'U', 'D', 'L', 'R' };
     Random random = new Random();
     int score = 0;
     int lives = 3;
@@ -148,7 +148,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             char newDirection = directions[random.nextInt(4)];
             ghost.updateDirection(newDirection);
         }
-        // how long it takes to start timer, milliseconds gone between frames
+
         gameLoop = new Timer(50, this); // 20fps (1000/50)
         gameLoop.start();
 
@@ -225,7 +225,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         pacman.x += pacman.velocityX;
         pacman.y += pacman.velocityY;
 
-        // check wall collisions
+        // check colisão de parede
         for (Block wall : walls) {
             if (collision(pacman, wall)) {
                 pacman.x -= pacman.velocityX;
@@ -234,7 +234,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             }
         }
 
-        // chec ghost collisions
+        // check colisão de fantasma
         for (Block ghost : ghosts) {
             if (collision(ghost, pacman)) {
                 lives -= 1;
@@ -260,7 +260,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             }
         }
 
-        // check food collision
+        // check colisão de comida
         Block foodEaten = null;
 
         for (Block food : foods) {
@@ -305,9 +305,10 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             gameLoop.stop();
 
             String name = JOptionPane.showInputDialog(this, "GAME OVER!\nDigite seu nome (até 3 letras):");
-            if (name != null && !name.trim().isEmpty()){
+            if (name != null && !name.trim().isEmpty()) {
                 name = name.trim().toUpperCase();
-                if (name.length() > 3) name = name.substring(0, 3);
+                if (name.length() > 3)
+                    name = name.substring(0, 3);
                 RankingManager.saveScore(name, score);
             }
 
@@ -316,16 +317,15 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             int pos = 1;
             for (ScoreEntry entry : ranking) {
                 sb.append(pos++).append(". ")
-                .append(entry.name).append(" - ")
-                .append(entry.score).append("\n");
+                        .append(entry.name).append(" - ")
+                        .append(entry.score).append("\n");
             }
 
             int option = JOptionPane.showConfirmDialog(
-                this,
-                sb.toString() + "\nDeseja jogar novamente?",
-                "Fim de Jogo",
-                JOptionPane.YES_NO_OPTION
-            );
+                    this,
+                    sb.toString() + "\nDeseja jogar novamente?",
+                    "Fim de Jogo",
+                    JOptionPane.YES_NO_OPTION);
 
             if (option == JOptionPane.YES_OPTION) {
                 loadMap();
@@ -338,7 +338,6 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
                 System.exit(0);
             }
         }
-
 
     }
 
